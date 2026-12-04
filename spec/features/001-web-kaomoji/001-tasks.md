@@ -60,7 +60,7 @@
 ## Fase 9: Cierre
 - [x] T38. Nota de Obsidian en `notas/Cómo desarrollé la web de kaomojis.md`.
 - [x] T39. Actualizar `../../estado.md`.
-- [ ] T40. ~~Checkpoint 3~~ **Pendiente de la usuaria:** `git init`, commit, crear el repo, push y activar Pages (comandos en `estado.md`).
+- [x] T40. Checkpoint 3 con su permiso (2026-12-04): licencia MIT, `git init`, primer commit, repo público `s-minaya/kaomoji`, Pages con GitHub Actions y push. El workflow pasó lint, typecheck, test, build y deploy. Publicada en https://s-minaya.github.io/kaomoji/ (la página, la imagen OG y el JS responden con 200).
 
 ## Fase 10: Correcciones de la revisión de código
 - [x] T41. `useCopyToClipboard`: condición de carrera con dos copias seguidas (id de petición en un `useRef`, temporizador limpiado justo antes del nuevo, texto guardado al terminar). Tests que fallan con el código antiguo.
@@ -75,7 +75,8 @@
 
 ## Pendientes de la usuaria
 - [ ] URL de su LinkedIn para el pie (`TODO(nayami)` en `src/data/links.ts`).
-- [ ] Confirmar el nombre del repo `s-minaya/kaomoji`.
+- [x] Confirmar el nombre del repo `s-minaya/kaomoji`.
+- [x] Licencia: MIT.
 - [ ] Probar en su iPhone que los kaomojis se ven completos y que copiar funciona.
 - [ ] Pasar Lighthouse con `npm run build && npm run preview`.
 - [ ] Revisar las decisiones marcadas con ⚠️ en el plan y los textos de interfaz de la sección 10.

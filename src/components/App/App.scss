@@ -1,0 +1,32 @@
+@use '../../styles/tokens' as *;
+@use '../../styles/breakpoints' as *;
+
+.app {
+  max-width: $layout-max-width;
+  margin-inline: auto;
+  padding-inline: $space-4;
+  // POR QUÉ: nada puede provocar scroll horizontal en la página. La fila de
+  // categorías tiene su propio scroll dentro de su caja.
+  overflow-x: clip;
+
+  @include from($breakpoint-sm) {
+    padding-inline: $space-5;
+  }
+
+  @include from($breakpoint-lg) {
+    padding-inline: $space-6;
+  }
+
+  &__main {
+    display: flex;
+    flex-direction: column;
+    gap: $space-4;
+  }
+
+  &__controls {
+    display: flex;
+    flex-direction: column;
+    gap: $space-3;
+    margin-bottom: $space-2;
+  }
+}

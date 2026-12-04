@@ -1,0 +1,64 @@
+@use 'tokens' as *;
+
+// ═══════════════════════════════════════════════════════════════
+// MIXINS
+// ═══════════════════════════════════════════════════════════════
+
+// ── Borde pixel ─────────────────────────────────────────────────
+// POR QUÉ: cuatro sombras duras (sin blur), una por lado. Las esquinas
+// quedan vacías y se ve el "escalón" de un borde pixel de videojuego.
+// Es el truco clásico de NES.css, sin imágenes ni border-radius.
+@function pixel-border-shadows($color, $size: $pixel) {
+  @return (
+    0 (-$size) 0 0 $color,
+    0 $size 0 0 $color,
+    (-$size) 0 0 0 $color,
+    $size 0 0 0 $color
+  );
+}
+
+@mixin pixel-border($color, $size: $pixel) {
+  box-shadow: pixel-border-shadows($color, $size);
+}
+
+// ── Accesibilidad ───────────────────────────────────────────────
+// POR QUÉ: oculta el texto a la vista pero lo deja para los lectores de
+// pantalla. `display: none` lo ocultaría también para ellos.
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@mixin focus-ring {
+  outline: $focus-ring-width solid $color-yellow;
+  outline-offset: $pixel * 2;
+}
+
+// ── Movimiento ──────────────────────────────────────────────────
+// POR QUÉ: las animaciones y transiciones solo se activan si la persona
+// NO ha pedido movimiento reducido en su sistema. Es más seguro que
+// quitarlas después: si algo se olvida, por defecto no se mueve.
+@mixin motion-safe {
+  @media (prefers-reduced-motion: no-preference) {
+    @content;
+  }
+}
+
+// ── Hover solo con ratón ────────────────────────────────────────
+// POR QUÉ: en el móvil, al tocar un botón el navegador simula un `:hover`
+// que se queda "pegado" hasta tocar en otro sitio. Con `(hover: hover)`
+// el efecto solo se aplica en dispositivos que de verdad pasan el ratón.
+@mixin on-hover {
+  @media (hover: hover) {
+    &:hover {
+      @content;
+    }
+  }
+}

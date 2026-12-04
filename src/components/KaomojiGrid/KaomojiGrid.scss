@@ -1,0 +1,25 @@
+@use '../../styles/tokens' as *;
+@use '../../styles/breakpoints' as *;
+
+.kaomoji-grid {
+  &__count {
+    margin-bottom: $space-4;
+    font-family: $font-display;
+    font-size: $font-size-sm;
+    color: $color-text-muted;
+  }
+
+  // POR QUÉ: `auto-fill` + `minmax` crea tantas columnas como quepan sin
+  // media queries: 2 en un móvil de 320 px y muchas en escritorio.
+  // El hueco es grande porque el borde pixel y el relieve van por fuera.
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax($card-min-width, 1fr));
+    gap: $space-5 $space-4;
+    padding: $pixel;
+
+    @include from($breakpoint-md) {
+      gap: $space-6 $space-5;
+    }
+  }
+}

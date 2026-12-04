@@ -1,0 +1,64 @@
+@use '../../styles/tokens' as *;
+@use '../../styles/mixins' as *;
+@use '../../styles/breakpoints' as *;
+
+// POR QUÉ: los filtros parecen el selector de niveles de un juego: letra
+// pixel, borde pixel y el nivel elegido "iluminado" en amarillo.
+.category-filter {
+  // POR QUÉ: en móvil la fila hace scroll horizontal dentro de su caja, así
+  // la página nunca se desborda. El padding deja sitio al borde pixel y al
+  // contorno de foco, que si no quedarían cortados por el `overflow`.
+  overflow-x: auto;
+  padding: $space-4 $space-3;
+  margin-inline: -$space-3;
+  scrollbar-width: thin;
+  scrollbar-color: $color-border transparent;
+
+  &__list {
+    display: flex;
+    gap: $space-4;
+    width: max-content;
+
+    @include from($breakpoint-md) {
+      flex-wrap: wrap;
+      width: auto;
+    }
+  }
+
+  &__button {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+    min-height: $touch-target-min;
+    padding: $space-1 $space-3;
+    font-family: $font-display;
+    font-size: $font-size-md;
+    white-space: nowrap;
+    background-color: $color-surface;
+    border: 0;
+    cursor: pointer;
+    @include pixel-border($color-border);
+
+    @include on-hover {
+      @include pixel-border($color-cyan);
+    }
+
+    &--selected,
+    &--selected:hover {
+      color: $color-on-accent;
+      background-color: $color-yellow;
+      @include pixel-border($color-yellow);
+    }
+  }
+
+  &__count {
+    font-family: $font-body;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+    color: $color-text-muted;
+
+    .category-filter__button--selected & {
+      color: $color-on-accent;
+    }
+  }
+}

@@ -1,0 +1,96 @@
+@use '../../styles/tokens' as *;
+@use '../../styles/mixins' as *;
+@use '../../styles/breakpoints' as *;
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+  padding-block: $space-7 $space-6;
+
+  @include from($breakpoint-md) {
+    padding-block: $space-8 $space-7;
+  }
+
+  // ── Press start ───────────────────────────────────────────────
+  &__press-start {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+    font-family: $font-display;
+    font-size: $font-size-lg;
+    color: $color-cyan;
+  }
+
+  // POR QUÉ: un bloque dibujado con CSS en vez del carácter ▮, porque
+  // Pixelify Sans no lo tiene y cada sistema lo pintaría distinto.
+  &__cursor {
+    display: inline-block;
+    width: $cursor-width;
+    height: $cursor-height;
+    background-color: $color-cyan;
+
+    // POR QUÉ: `steps(1)` hace un parpadeo seco, encendido/apagado, como
+    // un cursor de terminal antiguo. Con movimiento reducido se queda fijo.
+    @include motion-safe {
+      animation: header-cursor-blink $duration-cursor-blink steps(1) infinite;
+    }
+  }
+
+  // ── Título ────────────────────────────────────────────────────
+  &__title-group {
+    display: flex;
+    flex-direction: column;
+    // POR QUÉ: el grupo usa el tamaño del título para que los cascos (en em)
+    // escalen junto a la palabra.
+    font-size: $font-size-title;
+    gap: $space-2;
+    margin-top: $space-4;
+  }
+
+  &__title {
+    font-family: $font-display;
+    font-size: 1em;
+    font-weight: $font-weight-bold;
+    line-height: $line-height-tight;
+    letter-spacing: $letter-spacing-title;
+    // POR QUÉ: sombra dura de un "píxel" en rosa, como los títulos de las
+    // recreativas. Sin blur para que siga siendo nítido.
+    text-shadow: $pixel $pixel 0 $color-pink;
+  }
+
+  &__subtitle {
+    max-width: $text-max-width;
+    font-size: $font-size-lg;
+    color: $color-text-muted;
+  }
+
+  // ── Bloque del teclado ────────────────────────────────────────
+  &__keyboard {
+    max-width: $text-max-width;
+    margin: $space-4 $pixel 0;
+    padding: $space-4 $space-5;
+    background-color: $color-surface;
+    @include pixel-border($color-pink);
+  }
+
+  &__keyboard-label {
+    margin-bottom: $space-2;
+    font-family: $font-display;
+    font-size: $font-size-md;
+    font-weight: $font-weight-regular;
+    color: $color-yellow;
+    text-transform: uppercase;
+    letter-spacing: $letter-spacing-label;
+  }
+
+  &__keyboard-text {
+    font-size: $font-size-md;
+  }
+}
+
+@keyframes header-cursor-blink {
+  50% {
+    opacity: 0;
+  }
+}

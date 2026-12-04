@@ -1,0 +1,15 @@
+// ═══════════════════════════════════════════════════════════════
+// RESPONSIVE (mobile-first)
+// ═══════════════════════════════════════════════════════════════
+
+// POR QUÉ: mobile-first porque casi todo el tráfico llega desde LinkedIn
+// en el móvil. Los estilos base son para móvil y se amplían hacia arriba.
+$breakpoint-sm: 480px;
+$breakpoint-md: 768px;
+$breakpoint-lg: 1024px;
+
+@mixin from($breakpoint) {
+  @media (min-width: $breakpoint) {
+    @content;
+  }
+}

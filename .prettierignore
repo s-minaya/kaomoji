@@ -1,0 +1,6 @@
+dist
+node_modules
+notas
+package-lock.json
+# POR QUÉ: la documentación está escrita a mano y no se reformatea.
+*.md

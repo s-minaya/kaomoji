@@ -1,0 +1,18 @@
+@use '../../styles/tokens' as *;
+
+.cat-ears {
+  display: block;
+  width: $cat-ears-width;
+  height: auto;
+  // POR QUÉ: un brillo neón sutil, como las luces de los cascos. Es la
+  // única sombra difusa de la web y es solo decoración.
+  filter: drop-shadow(0 0 $pixel $color-neon-glow);
+
+  &__neon {
+    fill: $color-cyan;
+  }
+
+  &__inner {
+    fill: $color-pink;
+  }
+}

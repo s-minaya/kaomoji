@@ -1,0 +1,118 @@
+import type { Kaomoji } from '../../types/kaomoji';
+
+// POR QUÉ: la categoría de programación es la seña de identidad de
+// nayami.dev. Estos kaomojis están creados para el proyecto.
+export const devKaomojis: Kaomoji[] = [
+  {
+    id: 'dev-01',
+    text: '(╯°□°)╯︵ ɹoɹɹǝ',
+    categoryId: 'dev',
+    description: 'lanzando el error por los aires',
+    keywords: ['error', 'bug', 'rabia', 'excepción'],
+  },
+  {
+    id: 'dev-02',
+    text: '( •_•)>⌐■-■ (⌐■_■)',
+    categoryId: 'dev',
+    description: 'poniéndose las gafas para desplegar',
+    keywords: ['deploy', 'desplegar', 'producción', 'gafas'],
+  },
+  {
+    id: 'dev-03',
+    text: '(ﾟДﾟ)ノ ж',
+    categoryId: 'dev',
+    description: 'encontrando un bug',
+    keywords: ['bug', 'bicho', 'error', 'debug'],
+  },
+  {
+    id: 'dev-04',
+    text: '( -_-)旦~',
+    categoryId: 'dev',
+    description: 'café antes de programar',
+    keywords: ['café', 'mañana', 'programar', 'cafeína'],
+  },
+  {
+    id: 'dev-05',
+    text: '[■■■■□□□] (・_・;)',
+    categoryId: 'dev',
+    description: 'esperando a que compile',
+    keywords: ['compilar', 'build', 'esperar', 'cargando'],
+  },
+  {
+    id: 'dev-06',
+    text: '(⌐■_■)✓',
+    categoryId: 'dev',
+    description: 'tests en verde',
+    keywords: ['tests', 'verde', 'pasan', 'éxito'],
+  },
+  {
+    id: 'dev-07',
+    text: '(ノ°Д°)ノ ✗',
+    categoryId: 'dev',
+    description: 'test en rojo',
+    keywords: ['tests', 'rojo', 'fallan', 'error'],
+  },
+  {
+    id: 'dev-08',
+    text: 'ᕦ(ò_óˇ)ᕤ git push --force',
+    categoryId: 'dev',
+    description: 'haciendo git push force',
+    keywords: ['git', 'push', 'force', 'valiente'],
+  },
+  {
+    id: 'dev-09',
+    text: '(⊙_☉)',
+    categoryId: 'dev',
+    description: 'depurando a las tres de la mañana',
+    keywords: ['debug', 'depurar', 'madrugada', 'ojeras'],
+  },
+  {
+    id: 'dev-10',
+    text: '(◕‿◕)</>',
+    categoryId: 'dev',
+    description: 'programando feliz',
+    keywords: ['código', 'programar', 'html', 'feliz'],
+  },
+  {
+    id: 'dev-11',
+    text: '¯\\_(ツ)_/¯ en mi máquina funciona',
+    categoryId: 'dev',
+    description: 'en mi máquina funciona',
+    keywords: ['funciona', 'máquina', 'excusa', 'local'],
+  },
+  {
+    id: 'dev-12',
+    text: '(ง •_•)ง',
+    categoryId: 'dev',
+    description: 'peleando con un bug',
+    keywords: ['pelea', 'bug', 'decidida', 'debug'],
+  },
+  {
+    id: 'dev-13',
+    text: '(>﹏<) <<<<<<< HEAD',
+    categoryId: 'dev',
+    description: 'conflicto de merge',
+    keywords: ['merge', 'conflicto', 'git', 'head'],
+  },
+  {
+    id: 'dev-14',
+    text: '(￣^￣)ゞ LGTM',
+    categoryId: 'dev',
+    description: 'aprobando la pull request',
+    keywords: ['lgtm', 'pull request', 'revisión', 'aprobar'],
+  },
+  {
+    id: 'dev-15',
+    text: '( ºΔº ) undefined',
+    categoryId: 'dev',
+    description: 'sorpresa con undefined',
+    keywords: ['undefined', 'javascript', 'error', 'null'],
+  },
+  {
+    id: 'dev-16',
+    text: '(◕ᴗ◕)ﾉ Hello, world!',
+    categoryId: 'dev',
+    description: 'hola mundo',
+    keywords: ['hola mundo', 'hello world', 'primer programa', 'empezar'],
+  },
+];

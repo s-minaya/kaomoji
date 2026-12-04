@@ -1,0 +1,66 @@
+@use '../../styles/tokens' as *;
+@use '../../styles/mixins' as *;
+
+// ═══════════════════════════════════════════════════════════════
+// TARJETA = TECLA
+// ═══════════════════════════════════════════════════════════════
+
+// POR QUÉ: cada kaomoji es una tecla. El borde pixel dibuja la tecla y
+// una sombra dura debajo hace de "lateral", lo que le da relieve.
+// Al pasar el ratón o enfocar, sube 2 px y el lateral se vuelve rosa;
+// al pulsar, se hunde. Todo con sombras sin blur, como en un juego retro.
+$key-side-size: $pixel * 2;
+$key-side-size-raised: $key-side-size - $key-lift;
+
+@mixin raised-key {
+  transform: translateY($key-lift);
+  box-shadow:
+    pixel-border-shadows($color-pink),
+    0 $key-side-size-raised 0 0 $color-pink;
+}
+
+.kaomoji-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: $card-min-height;
+  padding: $space-3 $space-2;
+  font-family: $font-kaomoji;
+  font-size: $font-size-lg;
+  line-height: $line-height-tight;
+  text-align: center;
+  background-color: $color-surface;
+  border: 0;
+  cursor: pointer;
+  box-shadow:
+    pixel-border-shadows($color-border),
+    0 $key-side-size 0 0 $color-key-side;
+
+  @include motion-safe {
+    transition:
+      transform $duration-fast steps(2),
+      box-shadow $duration-fast steps(2);
+  }
+
+  // POR QUÉ: con ratón, la tecla sube al pasar por encima; con teclado,
+  // al recibir el foco. En el móvil no hay hover: solo se hunde al tocarla.
+  @include on-hover {
+    @include raised-key;
+  }
+
+  &:focus-visible {
+    @include raised-key;
+  }
+
+  &:active {
+    transform: translateY($pixel);
+    box-shadow: pixel-border-shadows($color-pink);
+  }
+
+  &__text {
+    // POR QUÉ: los kaomojis largos pueden partirse en dos líneas antes que
+    // salirse de la tecla en pantallas de 320 px.
+    overflow-wrap: anywhere;
+  }
+}

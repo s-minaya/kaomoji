@@ -1,0 +1,83 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+// ═══════════════════════════════════════════════════════════════
+// ESTILOS GLOBALES
+// ═══════════════════════════════════════════════════════════════
+
+// ── Reset mínimo ────────────────────────────────────────────────
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+p,
+ul {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+// ── Base ────────────────────────────────────────────────────────
+html {
+  color-scheme: dark;
+}
+
+body {
+  min-height: 100vh;
+  font-family: $font-body;
+  font-size: $font-size-md;
+  line-height: $line-height-body;
+  color: $color-text;
+  background-color: $color-background;
+  // POR QUÉ: efecto CRT muy sutil. Son líneas horizontales casi
+  // transparentes en el fondo, por detrás del contenido: decoran sin
+  // tapar el texto ni bajar su contraste.
+  background-image: repeating-linear-gradient(
+    to bottom,
+    $color-scanline 0,
+    $color-scanline $scanline-thickness,
+    transparent $scanline-thickness,
+    transparent $pixel
+  );
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: $color-cyan;
+  text-underline-offset: $link-underline-offset;
+
+  @include on-hover {
+    color: $color-pink;
+  }
+}
+
+// ── Foco visible ────────────────────────────────────────────────
+// POR QUÉ: `:focus-visible` muestra el foco al navegar con teclado y no
+// al hacer clic con el ratón. Amarillo sobre fondo oscuro: se ve siempre.
+:focus-visible {
+  @include focus-ring;
+}
+
+::selection {
+  color: $color-on-accent;
+  background-color: $color-cyan;
+}
+
+// ── Utilidades ──────────────────────────────────────────────────
+.visually-hidden {
+  @include visually-hidden;
+}

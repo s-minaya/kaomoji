@@ -1,0 +1,53 @@
+@use '../../styles/tokens' as *;
+@use '../../styles/breakpoints' as *;
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+  margin-top: $space-8;
+  padding-block: $space-6 $space-7;
+  // POR QUÉ: una línea de "píxeles" sueltos separa el pie, como el suelo
+  // de un nivel. Es un borde punteado grueso, sin imágenes.
+  border-top: $pixel dashed $color-border;
+
+  &__propose {
+    font-size: $font-size-lg;
+  }
+
+  &__privacy {
+    color: $color-text-muted;
+  }
+
+  &__brand {
+    display: flex;
+    flex-direction: column;
+    gap: $space-3;
+    margin-top: $space-4;
+
+    @include from($breakpoint-md) {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+
+  &__made-by {
+    font-family: $font-display;
+    font-size: $font-size-lg;
+    color: $color-pink;
+  }
+
+  &__social-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-2 $space-5;
+  }
+
+  &__social-link {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-2;
+    min-height: $touch-target-min;
+  }
+}
